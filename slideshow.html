@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Photo Slideshow</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      color: white;
+    }
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      margin: auto;
+    }
+    #controls {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <img id="slide" src="photo1.jpg" alt="slideshow">
+  
+  <div id="controls">
+    <button onclick="prevSlide()">⟸ Prev</button>
+    <button onclick="nextSlide()">Next ⟹</button>
+  </div>
+
+  <script>
+    // List your photos here (replace with your file names)
+    const photos = ["photo1.jpg", "photo2.jpg", "photo3.jpg"];
+    let index = 0;
+    const slide = document.getElementById("slide");
+
+    function showSlide(i) {
+      index = (i + photos.length) % photos.length;
+      slide.src = photos[index];
+    }
+    function nextSlide() { showSlide(index + 1); }
+    function prevSlide() { showSlide(index - 1); }
+
+    // Auto-play every 5 seconds
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>
